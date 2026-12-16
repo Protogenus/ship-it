@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.shipit/
+artifacts/
+apps/*/dist/
+*.egg-info/
+
+# Example apps are snapshots; their own git repos / generated assets stay local
+apps/*/.git/
+apps/*/dist/
+apps/*/assets/*.png
+apps/

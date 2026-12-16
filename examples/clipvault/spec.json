@@ -1,0 +1,17 @@
+{
+  "name": "ClipVault",
+  "slug": "clipvault",
+  "description": "lightweight Windows clipboard manager with searchable clipboard history, pinned entries, keyboard shortcuts, and a clean interface",
+  "idea": "lightweight Windows clipboard manager with searchable clipboard history, pinned entries, keyboard shortcuts, and a clean interface",
+  "archetype": "utility",
+  "stack": "Python (stdlib) + Tkinter",
+  "version": "1.0.0",
+  "features": [
+    "Search",
+    "Pinned entries",
+    "Keyboard shortcuts",
+    "History"
+  ],
+  "target": "Windows 10/11 (x64)",
+  "distribution": "Microsoft Store (MSIX)"
+}

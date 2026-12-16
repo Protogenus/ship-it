@@ -1,0 +1,16 @@
+{
+  "name": "GuessQuest",
+  "slug": "guessquest",
+  "description": "a small desktop guessing game with levels and score",
+  "idea": "a small desktop guessing game with levels and score",
+  "archetype": "game",
+  "stack": "Python (stdlib) + Tkinter",
+  "version": "1.0.0",
+  "features": [
+    "Core workflow",
+    "Clean desktop UI",
+    "Local persistence"
+  ],
+  "target": "Windows 10/11 (x64)",
+  "distribution": "Microsoft Store (MSIX)"
+}

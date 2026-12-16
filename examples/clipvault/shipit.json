@@ -1,0 +1,13 @@
+{
+  "name": "ClipVault",
+  "slug": "clipvault",
+  "version": "1.0.0",
+  "archetype": "utility",
+  "identity": {
+    "package_name": "ShipIt.ClipVault",
+    "publisher": "CN=SHIP IT Developer",
+    "publisher_display_name": "SHIP IT Developer"
+  },
+  "architecture": "x64",
+  "executable": "clipvault.pyz"
+}

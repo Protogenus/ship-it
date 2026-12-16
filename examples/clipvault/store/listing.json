@@ -1,0 +1,21 @@
+{
+  "name": "ClipVault",
+  "short_description": "lightweight Windows clipboard manager with searchable clipboard history, pinned entries, keyboard shortcuts, and a clean interface",
+  "description": "lightweight Windows clipboard manager with searchable clipboard history, pinned entries, keyboard shortcuts, and a clean interface",
+  "keywords": [
+    "clipvault",
+    "lightweight",
+    "windows",
+    "clipboard",
+    "manager",
+    "with",
+    "searchable",
+    "history",
+    "pinned",
+    "entries"
+  ],
+  "category": "Utilities & tools",
+  "privacy_policy_url": "",
+  "support_url": "",
+  "screenshots": []
+}

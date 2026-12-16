@@ -1,0 +1,1 @@
+{"mcpServers":{"shipit":{"args":["mcp"],"command":"shipit","env":{"SHIPIT_HOME":"/path/to/your/ship-it-workspace"}}}}

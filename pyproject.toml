@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shipit"
+version = "1.0.0"
+description = "SHIP IT — autonomous Windows application factory powered by FREEBUFF"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+shipit = "shipit.cli:main"
+shipit-mcp = "shipit.mcp_server:serve_stdio"
+
+[tool.setuptools.packages.find]
+where = ["src"]

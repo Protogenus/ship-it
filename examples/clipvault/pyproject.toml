@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "clipvault"
+version = "1.0.0"
+description = "lightweight Windows clipboard manager with searchable clipboard history, pinned entries, keyboard shortcuts, and a clean interface"
+requires-python = ">=3.10"
+[project.scripts]
+clipvault = "clipvault.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
