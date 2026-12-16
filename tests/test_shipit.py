@@ -81,6 +81,11 @@ class ShipItTest(unittest.TestCase):
                                "params": {"name": "shipit_build", "arguments": {"project": "ghost"}}})
         self.assertTrue(bad["result"]["isError"])  # never fake success
 
+    def test_game_gui_imports_game_at_module_level(self):
+        # Regression: Game was imported inside run_gui() but used by _App -> NameError.
+        gui = template_files("game", "Demo", "demo")["src/demo/gui.py"]
+        self.assertLess(gui.index("from .core import Game"), gui.index("class _App"))
+
     def test_path_traversal_guard(self):
         with self.assertRaises(ShipItError):
             safe_join(Path(self.tmp.name), "..", "escape")

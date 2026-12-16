@@ -72,15 +72,20 @@ class TestGame(unittest.TestCase):
         with self.assertRaises(ValueError): g.guess(9999)
 if __name__ == "__main__": unittest.main()
 '''
-        gui_body = '''        tk.Label(root, text=f"Guess a number 1..{self.game.max_n}").pack(pady=8)
-        self.entry = tk.Entry(root); self.entry.pack()
-        self.status = tk.Label(root, text=""); self.status.pack(pady=8)
-        tk.Button(root, text="Guess", command=self._guess).pack()
+        gui_body = '''        _label(root, f"I'm thinking of a number from 1 to {self.game.max_n}",
+               size=12, color=MUTED).pack(pady=(6, 14))
+        self.entry = _entry(root, width=12, justify="center")
+        self.entry.config(font=(FONT, 28, "bold")); self.entry.pack(ipady=8)
+        self.entry.bind("<Return>", lambda _e: self._guess()); self.entry.focus_set()
+        self.status = _label(root, "Make your first guess", size=12)
+        self.status.pack(pady=16)
+        _btn(root, "Guess", self._guess, primary=True).pack()
     def _guess(self):
         try: result = self.game.guess(int(self.entry.get()))
-        except ValueError as e: self.status.config(text=str(e)); return
-        self.status.config(text={"correct": f"Correct! Score {self.game.score}",
-            "too_low": "Too low", "too_high": "Too high"}.get(result, result))'''
+        except ValueError as e: self.status.config(text=str(e), fg="#FCA5A5"); return
+        self.entry.delete(0, "end")
+        self.status.config(text={"correct": f"🎉 Correct! Score {self.game.score}",
+            "too_low": "Too low — go higher ↑", "too_high": "Too high — go lower ↓"}.get(result, result))'''
         gui_init = "        self.game = Game()\n"
         cli = f'''"""CLI: python -m {pkg} [--level easy|normal|hard]"""
 import argparse
@@ -151,14 +156,23 @@ class TestStore(unittest.TestCase):
         with self.assertRaises(KeyError): self.store.delete("missing")
 if __name__ == "__main__": unittest.main()
 '''
-        gui_body = '''        self.entry = tk.Entry(root, width=50); self.entry.pack(pady=6)
-        tk.Button(root, text="Add", command=self._add).pack()
-        self.listbox = tk.Listbox(root, width=60, height=18); self.listbox.pack(pady=6)
-        tk.Button(root, text="Pin / unpin selected", command=self._pin).pack()
+        gui_body = '''        row = tk.Frame(root, bg=BG); row.pack(fill="x", padx=24)
+        self.entry = _entry(row, width=42)
+        self.entry.pack(side="left", fill="x", expand=True, ipady=6)
+        self.entry.bind("<Return>", lambda _e: self._add())
+        _btn(row, "Add", self._add, primary=True).pack(side="left", padx=(8, 0))
+        frame = tk.Frame(root, bg=SURFACE, highlightthickness=1, highlightbackground=BORDER)
+        frame.pack(fill="both", expand=True, padx=24, pady=14)
+        self.listbox = tk.Listbox(frame, bg=SURFACE, fg=TEXT, relief="flat", bd=0,
+                                  font=(FONT, 11), selectbackground=ACCENT,
+                                  selectforeground="white", activestyle="none",
+                                  highlightthickness=0)
+        self.listbox.pack(fill="both", expand=True, padx=8, pady=8)
+        _btn(root, "Pin / unpin", self._pin).pack(pady=(0, 20))
         self._refresh()
     def _refresh(self):
         self.listbox.delete(0, "end")
-        for e in self.store.search(): self.listbox.insert("end", ("📌 " if e["pinned"] else "") + e["text"])
+        for e in self.store.search(): self.listbox.insert("end", ("📌  " if e["pinned"] else "      ") + e["text"])
     def _add(self):
         if self.entry.get().strip(): self.store.add(self.entry.get()); self.entry.delete(0, "end"); self._refresh()
     def _pin(self):
@@ -190,16 +204,49 @@ def main(argv=None):
     elif a.cmd == "delete": store.delete(a.id); print("deleted")
     return 0
 '''
-    gui = f'''"""{name} desktop GUI (Tkinter). Import-safe on headless machines."""
+    accent = "#8B5CF6" if kind == "game" else "#0EA5E9"
+    accent_dark = "#6D28D9" if kind == "game" else "#0369A1"
+    gui = f'''"""{name} desktop GUI — dark theme. Import-safe on headless machines."""
+{("from .core import Game" if kind=="game" else "")}
+BG = "#0B1220"; SURFACE = "#151E32"; SURFACE2 = "#1C2942"; BORDER = "#26355A"
+TEXT = "#F1F5F9"; MUTED = "#94A3B8"; ACCENT = "{accent}"; ACCENT_DARK = "{accent_dark}"
+FONT = "Segoe UI"; MONO = "Consolas"
+
+def _btn(parent, text, command, primary=False):
+    import tkinter as tk
+    return tk.Button(parent, text=text, command=command, relief="flat", bd=0,
+                     cursor="hand2", font=(FONT, 10, "bold" if primary else "normal"),
+                     bg=ACCENT if primary else SURFACE2, fg="white" if primary else TEXT,
+                     activebackground=ACCENT_DARK if primary else BORDER,
+                     activeforeground="white", padx=16, pady=8)
+
+def _entry(parent, width=40, justify="left"):
+    import tkinter as tk
+    return tk.Entry(parent, width=width, justify=justify, relief="flat", bd=0,
+                    bg=SURFACE2, fg=TEXT, insertbackground=TEXT, font=(FONT, 11),
+                    highlightthickness=1, highlightbackground=BORDER,
+                    highlightcolor=ACCENT)
+
+def _label(parent, text, size=11, color=TEXT, bold=False):
+    import tkinter as tk
+    return tk.Label(parent, text=text, bg=BG, fg=color,
+                    font=(FONT, size, "bold" if bold else "normal"))
+
+def _header(parent, title, subtitle):
+    import tkinter as tk
+    _label(parent, title, size=22, bold=True).pack(anchor="w", padx=24, pady=(20, 0))
+    _label(parent, subtitle, size=10, color=MUTED).pack(anchor="w", padx=24, pady=(2, 12))
+    tk.Frame(parent, bg=ACCENT, height=3).pack(fill="x", padx=24, pady=(0, 16))
+
 def run_gui():
     import tkinter as tk
-    {("from .core import Game" if kind=="game" else "")}
-    root = tk.Tk(); root.title("{name}"); root.geometry("520x420")
+    root = tk.Tk(); root.title("{name}"); root.geometry("560x520"); root.configure(bg=BG)
     app = _App(root); root.mainloop(); return 0
 
 class _App:
     def __init__(self, root):
         import tkinter as tk
+        _header(root, "{name}", "{desc}")
 {gui_init}{gui_body}
 '''
     return {
