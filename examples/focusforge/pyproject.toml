@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "focusforge"
+version = "1.0.0"
+description = "offline-first focus timer with pomodoro sessions, session history, streaks and daily stats"
+requires-python = ">=3.10"
+[project.scripts]
+focusforge = "focusforge.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]

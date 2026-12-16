@@ -1,0 +1,13 @@
+{
+  "name": "DupeSweep",
+  "slug": "dupesweep",
+  "version": "1.0.0",
+  "archetype": "utility",
+  "identity": {
+    "package_name": "ShipIt.DupeSweep",
+    "publisher": "CN=SHIP IT Developer",
+    "publisher_display_name": "SHIP IT Developer"
+  },
+  "architecture": "x64",
+  "executable": "dupesweep.pyz"
+}

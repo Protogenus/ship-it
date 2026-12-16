@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "dupesweep"
+version = "1.0.0"
+description = "duplicate file finder that scans folders, hashes files, and reports reclaimable space"
+requires-python = ">=3.10"
+[project.scripts]
+dupesweep = "dupesweep.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]

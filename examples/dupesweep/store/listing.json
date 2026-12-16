@@ -1,0 +1,21 @@
+{
+  "name": "DupeSweep",
+  "short_description": "duplicate file finder that scans folders, hashes files, and reports reclaimable space",
+  "description": "duplicate file finder that scans folders, hashes files, and reports reclaimable space",
+  "keywords": [
+    "dupesweep",
+    "duplicate",
+    "file",
+    "finder",
+    "that",
+    "scans",
+    "folders",
+    "hashes",
+    "files",
+    "reports"
+  ],
+  "category": "Utilities & tools",
+  "privacy_policy_url": "",
+  "support_url": "",
+  "screenshots": []
+}

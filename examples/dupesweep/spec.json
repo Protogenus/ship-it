@@ -1,0 +1,16 @@
+{
+  "name": "DupeSweep",
+  "slug": "dupesweep",
+  "description": "duplicate file finder that scans folders, hashes files, and reports reclaimable space",
+  "idea": "duplicate file finder that scans folders, hashes files, and reports reclaimable space",
+  "archetype": "utility",
+  "stack": "Python (stdlib) + Tkinter",
+  "version": "1.0.0",
+  "features": [
+    "Core workflow",
+    "Clean desktop UI",
+    "Local persistence"
+  ],
+  "target": "Windows 10/11 (x64)",
+  "distribution": "Microsoft Store (MSIX)"
+}

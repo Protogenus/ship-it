@@ -59,6 +59,9 @@ its own git repo with checkpoints.
   manager. Built, tested, packaged (`artifacts/clipvault/*.msix`, validated),
   Store bundle generated.
 - **GuessQuest** (`examples/guessquest`) — level-based guessing game, same pipeline.
+- **FocusForge** (`examples/focusforge`) — offline-first pomodoro timer with session history, streaks, and daily stats, same pipeline.
+- **PassForge** (`examples/passforge`) — offline password/passphrase generator with entropy strength meter, same pipeline.
+- **DupeSweep** (`examples/dupesweep`) — duplicate file finder that reports reclaimable space, same pipeline.
 
 ## Honest boundaries
 

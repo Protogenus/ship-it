@@ -1,0 +1,15 @@
+{
+  "name": "FocusForge",
+  "slug": "focusforge",
+  "description": "offline-first focus timer with pomodoro sessions, session history, streaks and daily stats",
+  "idea": "offline-first focus timer with pomodoro sessions, session history, streaks and daily stats",
+  "archetype": "offline-first",
+  "stack": "Python (stdlib) + Tkinter + local JSON/SQLite",
+  "version": "1.0.0",
+  "features": [
+    "Offline-first storage",
+    "History"
+  ],
+  "target": "Windows 10/11 (x64)",
+  "distribution": "Microsoft Store (MSIX)"
+}

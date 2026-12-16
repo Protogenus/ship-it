@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+bin/
+obj/
+target/
+dist/
+.shipit/
+*.msix

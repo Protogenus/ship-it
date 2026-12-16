@@ -5,6 +5,9 @@ build → test → MSIX package → Store bundle pipeline:
 
 - `clipvault/` — searchable, pinnable clipboard-history manager (utility)
 - `guessquest/` — level-based guessing game (game)
+- `focusforge/` — offline-first pomodoro focus timer with streaks and daily stats
+- `passforge/` — offline password/passphrase generator with strength meter
+- `dupesweep/` — duplicate file finder (content-hash, read-only)
 
 Generated binary assets (logo PNGs, `.pyz`, `.msix`) are not committed.
 Recreate an example as a live workspace project with:

@@ -1,0 +1,14 @@
+{
+  "name": "PassForge",
+  "slug": "passforge",
+  "description": "lightweight password and passphrase generator with strength meter, fully offline",
+  "idea": "lightweight password and passphrase generator with strength meter, fully offline",
+  "archetype": "utility",
+  "stack": "Python (stdlib) + Tkinter",
+  "version": "1.0.0",
+  "features": [
+    "Offline-first storage"
+  ],
+  "target": "Windows 10/11 (x64)",
+  "distribution": "Microsoft Store (MSIX)"
+}
